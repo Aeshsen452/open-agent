@@ -163,7 +163,6 @@ export function ChatPage() {
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
-
     event.preventDefault();
     const content = prompt.trim();
     if (!content || busy || savingTools || !online) return;
@@ -294,7 +293,7 @@ export function ChatPage() {
 
       <main className="flex min-h-0 min-w-0 flex-1 flex-col">
         <AppHeader title={title} sidebarCollapsed={sidebarCollapsed} onMenuClick={openSidebar} messages={messages} busy={busy} />
-        {!online && <OfflineBanner />}
+
 
         <section
           ref={scrollContainerRef}
@@ -315,11 +314,13 @@ export function ChatPage() {
           <div ref={bottom} />
         </section>
         <div className="w-full px-4 pb-4 sm:px-10 sm:pb-6">
+          {!online && <OfflineBanner />}
           {error && <p role="alert" className="mx-auto mb-3 max-w-3xl px-2 text-sm text-danger">{error}</p>}
           <div className="mx-auto mb-2 max-w-3xl">
             <ChatToolsMenu key={chatId ?? 'new'} disabledTools={disabledTools} busy={busy}
               onLoad={loadChatTools} onChange={changeChatTools} />
           </div>
+
           <MessageInput value={prompt} busy={busy || savingTools || !online} inputRef={input} voice={voice} onChange={setPrompt} onSubmit={submit} />
           <p className="mt-3 text-center text-xs text-muted">AI can make mistakes. Check important information.</p>
         </div>

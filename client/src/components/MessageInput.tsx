@@ -65,7 +65,6 @@ export function MessageInput({ value, busy, inputRef, voice, onChange, onSubmit 
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     // Some browsers report the composition key as 229 at the IME boundary.
-
     if (event.nativeEvent.isComposing || event.keyCode === 229) return;
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
@@ -83,7 +82,6 @@ export function MessageInput({ value, busy, inputRef, voice, onChange, onSubmit 
     if (isListening) {
       voice?.stop();
     } else {
-      
       voice?.start();
       textareaRef.current?.focus();
     }
