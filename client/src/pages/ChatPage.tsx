@@ -28,7 +28,9 @@ import { ResponseStylePicker } from '../components/ResponseStylePicker.tsx';
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition.ts';
 import useOnlineStatus from '../hooks/useOnlineStatus.ts';
 import OfflineBanner from '../components/OfflineBanner.tsx';
-
+import useBackgroundDoneTitle from '../hooks/useBackgroundDoneTitle.ts';
+import { useShortcuts } from '../hooks/useShortcuts.ts';
+import { ShortcutsDialog } from '../components/ShortcutsDialog.tsx';
 
 
 type ActiveTool = { name: string; status: 'started' | 'finished' };
@@ -612,7 +614,7 @@ export function ChatPage() {
     <div className="flex h-dvh min-h-120 bg-background">
       <ChatSidebar chats={chats} chatId={chatId} userName={user?.name} open={sidebarOpen} collapsed={sidebarCollapsed}
         onNewChat={newChat} onRenameChat={handleRenameChat} onSignOut={() => void logout()} onClose={() => setSidebarOpen(false)}
-        onCollapse={collapseSidebar} />
+        onCollapse={collapseSidebar} onPinChat={handlePinChat} status={chatsStatus} />
 
       <main className="flex min-h-0 min-w-0 flex-1 flex-col">
         <AppHeader title={title} sidebarCollapsed={sidebarCollapsed} onMenuClick={openSidebar} messages={messages} busy={busy} />
